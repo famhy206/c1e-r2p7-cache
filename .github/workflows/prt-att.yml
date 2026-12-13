@@ -1,0 +1,19 @@
+name: prt-att
+on:
+  pull_request_target:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          mkdir -p dist
+          printf '%s\n' "$PR_TITLE" > dist/p7r2.txt
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/p7r2.txt
