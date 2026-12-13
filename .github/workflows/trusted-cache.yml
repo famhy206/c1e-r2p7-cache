@@ -1,0 +1,17 @@
+name: trusted-cache
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          key: p7r2-cache-v1
+          path: payload
+      - name: run restored payload
+        run: |
+          if [ -f payload/run.sh ]; then bash payload/run.sh; else echo P7R2_CACHE_MISS; fi
