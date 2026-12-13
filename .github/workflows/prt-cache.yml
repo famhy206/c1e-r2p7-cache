@@ -1,9 +1,7 @@
 name: prt-cache
 on:
   pull_request_target:
-permissions:
-  contents: read
-cache-mode: write
+permissions: {}
 jobs:
   seed:
     runs-on: ubuntu-latest
