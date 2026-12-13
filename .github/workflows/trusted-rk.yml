@@ -1,0 +1,17 @@
+name: trusted-rk
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  use:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          key: p7r2-rk-v1
+          restore-keys: p7r2-rk-
+          path: payload
+      - run: |
+          if [ -f payload/run.sh ]; then bash payload/run.sh; else echo P7R2_CACHE_RKMISS; fi
